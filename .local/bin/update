@@ -8,6 +8,7 @@ sudo_upgrade() {
 	upgrade_snap
 	upgrade_flatpak
 	pull_usr_local_src
+	upgrade_fwupdmgr
 }
 
 upgrade() {
