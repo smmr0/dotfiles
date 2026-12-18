@@ -8,6 +8,7 @@ sudo_upgrade() {
 	upgrade_snap
 	upgrade_flatpak
 	pull_usr_local_src
+	refresh_localedef
 	upgrade_fwupdmgr
 }
 
@@ -60,6 +61,14 @@ upgrade_flatpak() {
 
 	flatpak update -y
 	flatpak uninstall --unused
+}
+
+refresh_localedef() {
+	if ! command -v systemd-run > /dev/null 2>&1; then return; fi
+	if ! command -v localedef > /dev/null 2>&1; then return; fi
+	if [ "$LANG" != 'en_US.UTF-8' ]; then return; fi
+
+	systemd-run --pty --wait localedef --inputfile=en_US --charmap=UTF-8 en_US.UTF-8
 }
 
 upgrade_fwupdmgr() {
